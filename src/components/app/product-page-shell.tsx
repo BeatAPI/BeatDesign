@@ -8,7 +8,6 @@ import { fetchProjectSettings, saveProjectSettings } from '@/core/workspace-lib/
 import { useQuery } from '@tanstack/react-query';
 import { toast } from 'sonner';
 import { LanguageSwitcher } from '@/components/app/language-switcher';
-import { GitHubIcon } from '@/components/icons/github';
 import { Link } from '@/core/i18n/navigation';
 import { useTranslations } from '@/core/workspace-lib/shims/next-intl';
 import { ApiError, apiJsonPost } from '@/lib/api-client';
@@ -208,16 +207,6 @@ export function ProductPageShell({
               <WorkspaceApiConfigDialog
                 providerId={ACTIVE_GENERATION_PROVIDER_ID}
               />
-              <a
-                href="https://github.com/BeatAPI/BeatDesign"
-                target="_blank"
-                rel="noreferrer"
-                aria-label={t('header.githubRepository')}
-                title={t('header.githubRepository')}
-                className="inline-flex size-9 shrink-0 items-center justify-center rounded-xl border border-white/[0.09] bg-white/[0.035] text-[var(--beat-text-2)] transition hover:border-white/[0.16] hover:bg-white/[0.075] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--beat-graph)]/70"
-              >
-                <GitHubIcon className="size-[17px]" aria-hidden="true" />
-              </a>
             </div>
           </div>
         </header>

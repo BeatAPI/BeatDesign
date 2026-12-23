@@ -55,14 +55,15 @@ export function Brand({ href = '/' }: { href?: string }) {
     <Link
       href={href}
       aria-label={`${appConfig.app_name} ${m['product.shell.home']()}`}
-      className="beat-product-display inline-flex min-w-0 items-center gap-2.5 text-[15px] font-semibold tracking-[-0.02em] text-[#f6f6f4] sm:text-base"
+      className="inline-flex shrink-0 items-center"
     >
       <img
-        src={appConfig.app_logo}
+        src={appConfig.app_wordmark}
         alt=""
-        className="size-7 shrink-0 rounded-[9px] object-contain"
+        width={704}
+        height={99}
+        className="h-[22px] w-auto"
       />
-      <span className="truncate">{appConfig.app_name}</span>
     </Link>
   );
 }

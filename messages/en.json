@@ -13,10 +13,10 @@
   "product.shell.japanese": "Japanese",
   "product.shell.terms": "Terms",
   "product.shell.privacy": "Privacy",
-  "product.home.eyebrow": "OPEN SOURCE · LOCAL FIRST",
-  "product.home.metaTitle": "BeatDesign — Open-source AI canvas for image and video creation",
-  "product.home.metaDescription": "The open-source, local-first AI canvas for image and video creation.",
-  "product.home.titleLine1": "Beat complexity.",
+  "product.home.eyebrow": "AI CREATIVE WORKSPACE",
+  "product.home.metaTitle": "MarTech MY — AI canvas for image and video creation",
+  "product.home.metaDescription": "The AI canvas for image and video creation.",
+  "product.home.titleLine1": "Skip complexity.",
   "product.home.titleLine2": "Design freely.",
   "product.home.prompt": "Describe the image or video you want to create...",
   "product.home.createInStudio": "Create in Studio",
@@ -57,7 +57,7 @@
   "AppShell": {
     "studio": {
       "intro": {
-        "title": "Canvas-first BeatDesign workspace",
+        "title": "Canvas-first MarTech MY workspace",
         "description": "Select an image, video, or prompt node, then branch the next generation directly from the canvas."
       },
       "toolbar": {
@@ -96,7 +96,7 @@
       },
       "console": {
         "eyebrow": "Generation Console",
-        "title": "BeatAPI Studio",
+        "title": "MarTech MY Studio",
         "referenceBound": "Reference attached",
         "nodeBound": "Node selected"
       },
@@ -387,7 +387,7 @@
         }
       },
       "emptyState": {
-        "title": "BeatAPI",
+        "title": "MarTech MY",
         "description": "AI image and video creation and analysis",
         "guideTitle": "Start creating",
         "guideDescription": "Generate freely from a prompt, or upload an image to start.",
@@ -666,7 +666,6 @@
       "workspaceNameLabel": "Workspace name",
       "projects": "Projects",
       "projectsLabel": "Open projects",
-      "githubRepository": "Open BeatDesign on GitHub",
       "workspaceView": "Workspace view",
       "create": "Create",
       "studio": "Studio",
@@ -718,7 +717,7 @@
         "storageTab": "Storage",
         "activeProvider": "Active provider",
         "defaultBadge": "Default",
-        "providerDescription": "BeatAPI is the default generation backend for this open-source workspace.",
+        "providerDescription": "BeatAPI is the default generation backend for this workspace.",
         "endpointLabel": "Endpoint",
         "mediaLabel": "Media",
         "mediaValue": "Image + video",
@@ -781,7 +780,7 @@
       "localPreviewUser": "Local preview user",
       "localPreviewCanvas": "Local preview canvas",
       "newTitle": "Creating project",
-      "newDescription": "Preparing a shared BeatAPI project for your assets.",
+      "newDescription": "Preparing a shared project for your assets.",
       "newErrorTitle": "Project creation failed",
       "retry": "Try again",
       "backToHistory": "Back to history",

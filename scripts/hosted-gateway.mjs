@@ -34,7 +34,7 @@ const gateway = http
     // Checking the public host here preserves the DNS-rebinding protection.
     if (req.headers.host?.toLowerCase() !== GATEWAY_HOST.toLowerCase()) return deny(421);
     if (!timingSafeEqual(digest(req.headers.authorization ?? ''), expected)) {
-      return deny(401, { 'www-authenticate': 'Basic realm="BeatDesign", charset="UTF-8"' });
+      return deny(401, { 'www-authenticate': 'Basic realm="MarTech MY", charset="UTF-8"' });
     }
 
     const headers = { ...req.headers, host: upstream };

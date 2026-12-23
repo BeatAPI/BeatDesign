@@ -13,9 +13,9 @@
   "product.shell.japanese": "日本語",
   "product.shell.terms": "利用規約",
   "product.shell.privacy": "プライバシー",
-  "product.home.eyebrow": "オープンソース · ローカルファースト",
-  "product.home.metaTitle": "BeatDesign — 画像・動画制作のためのオープンソースAI キャンバス",
-  "product.home.metaDescription": "画像・動画制作のための、オープンソースでローカルファーストなAI キャンバス。",
+  "product.home.eyebrow": "AI クリエイティブワークスペース",
+  "product.home.metaTitle": "MarTech MY — 画像・動画制作のためのAI キャンバス",
+  "product.home.metaDescription": "画像・動画制作のためのAI キャンバス。",
   "product.home.titleLine1": "複雑さを打ち破り、",
   "product.home.titleLine2": "自由にデザイン。",
   "product.home.prompt": "作成したい画像や動画を説明してください...",
@@ -57,7 +57,7 @@
   "AppShell": {
     "studio": {
       "intro": {
-        "title": "キャンバス中心のBeatDesignワークスペース",
+        "title": "キャンバス中心のMarTech MYワークスペース",
         "description": "画像、動画、またはプロンプトノードを選択し、キャンバスから次の生成へ直接分岐します。"
       },
       "toolbar": {
@@ -96,7 +96,7 @@
       },
       "console": {
         "eyebrow": "生成コンソール",
-        "title": "BeatAPI Studio",
+        "title": "MarTech MY Studio",
         "referenceBound": "参照を添付済み",
         "nodeBound": "ノードを選択済み"
       },
@@ -387,7 +387,7 @@
         }
       },
       "emptyState": {
-        "title": "BeatAPI",
+        "title": "MarTech MY",
         "description": "AI画像・動画の作成と分析",
         "guideTitle": "制作を始める",
         "guideDescription": "プロンプトから自由に生成するか、画像をアップロードして始めます。",
@@ -666,7 +666,6 @@
       "workspaceNameLabel": "ワークスペース名",
       "projects": "プロジェクト",
       "projectsLabel": "プロジェクトを開く",
-      "githubRepository": "GitHubでBeatDesignを開く",
       "workspaceView": "ワークスペース表示",
       "create": "作成",
       "studio": "スタジオ",
@@ -718,7 +717,7 @@
         "storageTab": "ストレージ",
         "activeProvider": "使用中のプロバイダー",
         "defaultBadge": "デフォルト",
-        "providerDescription": "BeatAPIは、このオープンソースワークスペースのデフォルト生成バックエンドです。",
+        "providerDescription": "BeatAPIは、このワークスペースのデフォルト生成バックエンドです。",
         "endpointLabel": "エンドポイント",
         "mediaLabel": "メディア",
         "mediaValue": "画像 + 動画",
@@ -781,7 +780,7 @@
       "localPreviewUser": "ローカルプレビューユーザー",
       "localPreviewCanvas": "ローカルプレビューキャンバス",
       "newTitle": "プロジェクトを作成中",
-      "newDescription": "素材を共有するBeatAPIプロジェクトを準備しています。",
+      "newDescription": "素材を共有するプロジェクトを準備しています。",
       "newErrorTitle": "プロジェクトを作成できませんでした",
       "retry": "もう一度試す",
       "backToHistory": "履歴に戻る",

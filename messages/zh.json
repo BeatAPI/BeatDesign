@@ -13,9 +13,9 @@
   "product.shell.japanese": "日本語",
   "product.shell.terms": "服务条款",
   "product.shell.privacy": "隐私政策",
-  "product.home.eyebrow": "开源 · 本地优先",
-  "product.home.metaTitle": "BeatDesign — 开源 AI 图像与视频创作画布",
-  "product.home.metaDescription": "开源、本地优先的 AI 图像与视频创作画布。",
+  "product.home.eyebrow": "AI 创作工作台",
+  "product.home.metaTitle": "MarTech MY — AI 图像与视频创作画布",
+  "product.home.metaDescription": "AI 图像与视频创作画布。",
   "product.home.titleLine1": "化繁为简，",
   "product.home.titleLine2": "自由创作。",
   "product.home.prompt": "描述你想创作的图片或视频...",
@@ -57,7 +57,7 @@
   "AppShell": {
     "studio": {
       "intro": {
-        "title": "以画布为中心的 BeatDesign 工作区",
+        "title": "以画布为中心的 MarTech MY 工作区",
         "description": "选中图片、视频或提示节点后，就能直接从画布继续分支生成。"
       },
       "toolbar": {
@@ -96,7 +96,7 @@
       },
       "console": {
         "eyebrow": "生成控制台",
-        "title": "BeatAPI 创作台",
+        "title": "MarTech MY 创作台",
         "referenceBound": "已绑定参考素材",
         "nodeBound": "已选中节点"
       },
@@ -387,7 +387,7 @@
         }
       },
       "emptyState": {
-        "title": "BeatAPI",
+        "title": "MarTech MY",
         "description": "AI 图片、视频创作与分析",
         "guideTitle": "开始创作",
         "guideDescription": "用提示词自由生成，或上传图片开始创作。",
@@ -666,7 +666,6 @@
       "workspaceNameLabel": "空间名称",
       "projects": "项目",
       "projectsLabel": "打开项目列表",
-      "githubRepository": "在 GitHub 打开 BeatDesign",
       "workspaceView": "工作区视图",
       "create": "创作",
       "studio": "创作台",
@@ -718,7 +717,7 @@
         "storageTab": "存储",
         "activeProvider": "当前提供商",
         "defaultBadge": "默认",
-        "providerDescription": "BeatAPI 是这套开源工作台默认使用的生成后端。",
+        "providerDescription": "BeatAPI 是这套工作台默认使用的生成后端。",
         "endpointLabel": "接口地址",
         "mediaLabel": "支持类型",
         "mediaValue": "图片 + 视频",
@@ -781,7 +780,7 @@
       "localPreviewUser": "本地预览用户",
       "localPreviewCanvas": "本地预览画布",
       "newTitle": "正在创建项目",
-      "newDescription": "正在为你的素材准备共享的 BeatAPI 项目。",
+      "newDescription": "正在为你的素材准备共享项目。",
       "newErrorTitle": "项目创建失败",
       "retry": "重试",
       "backToHistory": "返回历史",

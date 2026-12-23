@@ -33,13 +33,7 @@ test('workspace header keeps mode switching, shared assets, and API configuratio
   assert.doesNotMatch(shellSource, /DropdownMenu/);
   assert.doesNotMatch(shellSource, /ChevronDown/);
   assert.doesNotMatch(shellSource, /header\.create/);
-  assert.match(shellSource, /GitHubIcon/);
-  assert.match(
-    shellSource,
-    /https:\/\/github\.com\/BeatAPI\/BeatDesign/
-  );
-  assert.match(shellSource, /target="_blank"/);
-  assert.match(shellSource, /rel="noreferrer"/);
+  assert.doesNotMatch(shellSource, /github\.com\/BeatAPI/);
   assert.match(shellSource, /\{ workspaceMode \}/);
   assert.doesNotMatch(shellSource, /usePricingModal/);
   assert.doesNotMatch(shellSource, /credits\.upgrade/);

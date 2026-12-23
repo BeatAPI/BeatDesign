@@ -32,6 +32,9 @@ export const Route = createRootRoute({
         { name: 'description', content: appConfig.app_description },
       ],
       links: [
+        { rel: 'icon', href: '/favicon.ico', sizes: '32x32' },
+        { rel: 'icon', href: '/favicon.svg', type: 'image/svg+xml' },
+        { rel: 'apple-touch-icon', href: '/apple-touch-icon.png' },
         ...locales.map((loc) => ({
           rel: 'alternate',
           hrefLang: loc,
