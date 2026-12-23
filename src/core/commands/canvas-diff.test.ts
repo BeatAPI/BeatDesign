@@ -45,3 +45,30 @@ test('incremental create, reference, camera, and confirmed delete round trip', (
   assert.throws(() => buildCanvasOperations(next, empty), /Unconfirmed/);
   assert.equal(applyCanvasOperations(next, buildCanvasOperations(next, empty, true)).document.cards.length, 0);
 });
+
+test('a freshly generated output matches its server round trip', () => {
+  // Same key order as createGenerationOutput, which differs from the schema's.
+  const local = normalizeProjectSnapshotDocument({
+    ...base,
+    cards: [
+      ...base.cards,
+      {
+        id: 'output', kind: 'output', type: 'image', name: 'Output', prompt: 'Original',
+        referenceCardIds: ['draft'], sourceConfigCardId: 'draft', generationRunId: 'run',
+        generationSnapshot: {
+          type: 'image', prompt: 'Original', referenceCardIds: [],
+          resolvedPrompt: 'Original', textReferences: [], workflowTemplateId: null,
+          modelId: 'model', aspectRatio: '1:1', outputQuality: '1k', duration: '5s',
+          mode: 'quality', variant: 'standard', quality: 'standard',
+          resultText: null, capturedAt: '2026-12-23T00:00:00.000Z',
+        },
+      },
+    ],
+  });
+  const command = beatDesignCommandSchema.parse(
+    JSON.parse(JSON.stringify({ type: 'canvas.apply', operations: buildCanvasOperations(base, local) }))
+  );
+  assert.ok(command.type === 'canvas.apply');
+  const saved = applyCanvasOperations(base, command.operations).document;
+  assert.deepEqual(buildCanvasOperations(saved, local), []);
+});

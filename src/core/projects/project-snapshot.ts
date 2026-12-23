@@ -188,7 +188,13 @@ const normalizeCard = (value: unknown): CanvasCard | null => {
       ? value.generationRunId.slice(0, MAX_ID_CHARS)
       : null;
   const generationSnapshot = isRecord(value.generationSnapshot)
-    ? (value.generationSnapshot as CanvasCard['generationSnapshot'])
+    ? // Browser and server build this in different key orders, and snapshots are
+      // compared as JSON text, so keep one canonical order.
+      (Object.fromEntries(
+        Object.entries(value.generationSnapshot).sort(([left], [right]) =>
+          left < right ? -1 : 1
+        )
+      ) as CanvasCard['generationSnapshot'])
     : null;
   if (
     kind === 'output' &&
