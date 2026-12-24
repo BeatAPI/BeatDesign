@@ -77,7 +77,7 @@ export function BeatCanvasComposerReferencePicker({
   const attachedCount = currentReferenceCards.length;
 
   return (
-    <div ref={containerRef} className={cn('shrink-0', isRow && 'min-w-0')}>
+    <div ref={containerRef} className={isRow ? 'min-w-0' : 'shrink-0'}>
       <div className={cn('relative', isRow && 'flex min-w-0 items-center gap-1')}>
         {isRow && attachedCount > 0 ? (
           <div className="flex min-w-0 max-w-[392px] items-center gap-1 overflow-x-auto pr-0.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">

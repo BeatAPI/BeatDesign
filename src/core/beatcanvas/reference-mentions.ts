@@ -81,7 +81,9 @@ export const findActiveCanvasReferenceMention = ({
 }): ActiveCanvasReferenceMention | null => {
   const safeCaret = Math.max(0, Math.min(caret, prompt.length));
   const beforeCaret = prompt.slice(0, safeCaret);
-  const match = /(?:^|[\s([{，。,:;；：])@([^\s@]*)$/u.exec(beforeCaret);
+  // Chinese and Japanese put no space before @, so only a Latin word blocks the
+  // menu, as in an email address.
+  const match = /(?:^|\W)@([^\s@]*)$/u.exec(beforeCaret);
   if (!match) return null;
 
   const query = match[1] ?? '';
@@ -125,7 +127,8 @@ export const insertCanvasReferenceMention = ({
 }) => {
   const start = activeMention?.start ?? selectionStart;
   const end = activeMention?.end ?? selectionEnd;
-  const before = prompt.slice(0, start);
+  // A bare @ was the start of this tag, so a chip click finishes it.
+  const before = prompt.slice(0, start).replace(/(^|\W)@$/u, '$1');
   const after = prompt.slice(end);
   const leadingSpace =
     before && !/[\s([{，。,:;；：]$/u.test(before) ? ' ' : '';
@@ -135,7 +138,7 @@ export const insertCanvasReferenceMention = ({
 
   return {
     prompt: `${before}${insertion}${after}`,
-    caret: start + insertion.length,
+    caret: before.length + insertion.length,
   };
 };
 

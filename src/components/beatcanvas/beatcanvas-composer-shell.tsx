@@ -25,6 +25,9 @@ import type {
   BeatCanvasComposerPresentation,
 } from './beatcanvas-front-layer-context';
 
+const keepOptionInView = (option: HTMLButtonElement | null) =>
+  option?.scrollIntoView({ block: 'nearest' });
+
 export function BeatCanvasComposerShell({
   activeDraftCard,
   children,
@@ -97,10 +100,22 @@ export function BeatCanvasComposerShell({
         query: activeMention.query,
       })
     : [];
+  // The menu opens below the prompt, or above when the list (47px a row) does
+  // not fit there, and scrolls to keep every reference reachable.
+  const promptBox =
+    activeMention && promptInputRef.current?.getBoundingClientRect();
+  const canvasBox =
+    activeMention && composerRef.current?.offsetParent?.getBoundingClientRect();
+  const roomAbove = promptBox && canvasBox ? promptBox.top - canvasBox.top : 0;
+  const roomBelow =
+    promptBox && canvasBox ? canvasBox.bottom - promptBox.bottom : 0;
+  const opensAbove =
+    roomAbove > roomBelow &&
+    roomBelow < Math.min(360, promptReferences.length * 47 + 14) + 16;
 
   const selectReferenceMention = (
     alias: string,
-    mentionOverride?: ActiveCanvasReferenceMention | null
+    mention: ActiveCanvasReferenceMention | null
   ) => {
     const input = promptInputRef.current;
     const selectionStart = input?.selectionStart ?? promptInputValue.length;
@@ -110,10 +125,13 @@ export function BeatCanvasComposerShell({
       alias,
       selectionStart,
       selectionEnd,
-      activeMention: mentionOverride ?? activeMention,
+      activeMention: mention,
     });
 
-    onPromptChange(result.prompt);
+    // Replacing the text drops any in-progress input method word without a
+    // compositionend event, so end it here or the prompt is never saved.
+    onPromptCompositionChange(false);
+    onPromptCommit(result.prompt);
     setActiveMention(null);
     setSelectedMentionIndex(0);
     window.requestAnimationFrame(() => {
@@ -152,7 +170,9 @@ export function BeatCanvasComposerShell({
         }
         onComposerFocusChange?.(false);
       }}
-      onKeyDownCapture={stopComposerKeyboardEvent}
+      // Bubble phase: the prompt must see its keys before they are kept from
+      // the canvas shortcuts, or the @ menu ignores arrows, Enter and Escape.
+      onKeyDown={stopComposerKeyboardEvent}
       onKeyUpCapture={stopComposerKeyboardEvent}
     >
       {/* ── Header row ── */}
@@ -167,7 +187,7 @@ export function BeatCanvasComposerShell({
                 {renderedPromptAccessory}
               </div>
             ) : null}
-            <div className="relative">
+            <div className="relative col-span-2 row-start-2">
               <Textarea
                 ref={promptInputRef}
                 value={promptInputValue}
@@ -193,6 +213,8 @@ export function BeatCanvasComposerShell({
                   );
                 }}
                 onKeyDown={(event) => {
+                  // Enter and arrows belong to the input method mid-word.
+                  if (event.nativeEvent.isComposing) return;
                   if (!activeMention || mentionOptions.length === 0) return;
 
                   if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
@@ -239,16 +261,32 @@ export function BeatCanvasComposerShell({
               />
 
               {activeMention && mentionOptions.length > 0 ? (
-                <div className="beat-pop-in absolute left-2 top-full z-50 mt-1.5 w-[min(340px,calc(100vw-72px))] overflow-hidden rounded-xl border border-white/10 bg-[var(--beat-surface-2)] p-1.5 shadow-[0_22px_54px_rgba(0,0,0,0.58),inset_0_1px_0_rgba(255,255,255,0.04)]">
-                  {mentionOptions.slice(0, 8).map((mention, index) => {
+                <div
+                  className={cn(
+                    'beat-pop-in absolute left-2 z-50 w-[min(340px,calc(100vw-72px))] overflow-y-auto rounded-xl border border-white/10 bg-[var(--beat-surface-2)] p-1.5 shadow-[0_22px_54px_rgba(0,0,0,0.58),inset_0_1px_0_rgba(255,255,255,0.04)]',
+                    opensAbove ? 'bottom-full mb-1.5' : 'top-full mt-1.5'
+                  )}
+                  style={{
+                    maxHeight: Math.min(
+                      360,
+                      (opensAbove ? roomAbove : roomBelow) - 16
+                    ),
+                  }}
+                  onMouseDown={(event) => event.preventDefault()}
+                >
+                  {mentionOptions.map((mention, index) => {
                     const reference = promptReferences.find(
                       (item) => item.cardId === mention.cardId
                     );
                     return (
                       <button
                         key={mention.cardId}
+                        ref={
+                          index === selectedMentionIndex
+                            ? keepOptionInView
+                            : undefined
+                        }
                         type="button"
-                        onMouseDown={(event) => event.preventDefault()}
                         onClick={() =>
                           selectReferenceMention(mention.alias, activeMention)
                         }
@@ -300,7 +338,7 @@ export function BeatCanvasComposerShell({
             </div>
           </div>
 
-          <div className="flex shrink-0 items-center gap-2 pt-0.5">
+          <div className="col-start-2 row-start-1 flex shrink-0 items-center gap-2 pt-0.5">
             <span
               className={cn(
                 'text-[10px] font-medium tabular-nums',

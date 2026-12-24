@@ -137,6 +137,74 @@ test('Canvas UI commands and MCP edits share durable state; unchanged polling is
   await expect(node).toBeVisible();
 });
 
+test('Canvas composer tags image references inside a long Chinese prompt', async ({ page, request }) => {
+  const id = await project(request, 'Reference tagging QA');
+  const uploaded = await request.post(`/api/app/projects/${id}/assets`, {
+    headers,
+    multipart: { file: { name: 'reference.png', mimeType: 'image/png', buffer: await readFile('public/logo.png') } },
+  });
+  expect(uploaded.ok()).toBeTruthy();
+  const { asset } = await uploaded.json();
+  const references = Array.from({ length: 9 }, (_, index) => ({
+    id: `qa-reference-${index + 1}`, kind: 'asset', type: 'image', assetId: asset.id, name: `Reference ${index + 1}`,
+  }));
+  const prompt = '圣诞老人悄悄地打开门进来屋里，保持原图的所有细节，灯光请接近于室内的光源。'.repeat(3);
+  const draft = {
+    id: 'qa-tag-draft', kind: 'generation', type: 'video', name: 'Tagging QA', modelId: 'seedance-2', prompt,
+    referenceCardIds: references.map((reference) => reference.id),
+  };
+  await mcp(request, 'bdesign_canvas_apply', { projectId: id, operations: [
+    ...references.map((card, index) => ({ type: 'upsert_card', card, frame: { x: index * 120, y: 0, w: 110, h: 110 } })),
+    { type: 'upsert_card', card: draft, frame: { x: 320, y: 140, w: 420, h: 236 } },
+  ] });
+  await page.goto(`/canvas/${id}`);
+  const node = page.locator(`[data-card-id="${draft.id}"]`);
+  await expect(node).toBeVisible();
+  // Let initial snapshot hydration and camera fit finish before pointer input.
+  await page.waitForTimeout(800);
+  await node.hover();
+  const composer = page.locator('.beat-composer');
+  const input = composer.locator('textarea');
+  await expect(input).toHaveValue(prompt);
+
+  // A pick restores the caret on the next frame, which must not land inside fill().
+  const caretRestored = () => page.evaluate(() => new Promise(requestAnimationFrame));
+
+  // click() fails when the prompt covers the chip, exactly as it did for a mouse.
+  await composer.getByRole('button', { name: '@Image2', exact: true }).click();
+  await expect(input).toHaveValue(/@Image2/);
+  await caretRestored();
+
+  // Chinese text follows a tag without a space; a chip must add to it, not replace it.
+  await input.fill('@Image1圣诞老人');
+  await composer.getByRole('button', { name: '@Image2', exact: true }).click();
+  await expect(input).toHaveValue('@Image1圣诞老人 @Image2');
+  await caretRestored();
+
+  // Chinese has no space before @. Arrows and Enter choose from the menu.
+  await input.fill('照片');
+  await input.press('End');
+  await page.keyboard.type('@');
+  await page.keyboard.press('ArrowDown');
+  await page.keyboard.press('Enter');
+  await expect(input).toHaveValue('照片 @Image2');
+  await caretRestored();
+
+  // The last reference must be reachable, and picking it while the input method
+  // is mid-word must still save the prompt.
+  await input.fill('照片');
+  await input.press('End');
+  await page.keyboard.type('@');
+  const inputMethod = await page.context().newCDPSession(page);
+  await inputMethod.send('Input.imeSetComposition', { text: 'im', selectionStart: 2, selectionEnd: 2 });
+  await composer.getByRole('button', { name: /Reference 9/ }).click();
+  await expect(input).toHaveValue('照片 @Image9');
+  await expect.poll(async () => {
+    const state = await (await request.get(`/api/app/projects/${id}/snapshot`)).json();
+    return state.document.cards.find((card: { id: string }) => card.id === draft.id)?.prompt;
+  }).toBe('照片 @Image9');
+});
+
 test('Local image media renders and exports MP4 without a provider key', async ({ page, request }) => {
   const id = await project(request, 'Local media QA');
   const uploaded = await request.post(`/api/app/projects/${id}/assets`, {

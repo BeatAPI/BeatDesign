@@ -100,6 +100,28 @@ test('finds and replaces the active @ query at the caret', () => {
   );
 });
 
+test('opens the @ menu straight after Chinese text but not inside an email', () => {
+  const activeQuery = (prompt: string) =>
+    findActiveCanvasReferenceMention({ prompt, caret: prompt.length })?.query;
+  assert.equal(activeQuery('镜头从这里开始然后@'), '');
+  assert.equal(activeQuery('保持这张圣诞老人的照片@image'), 'image');
+  assert.equal(activeQuery('圣诞老人、@'), '');
+  assert.equal(activeQuery('bob@'), undefined);
+});
+
+test('a reference chip completes a bare @ and keeps any other text', () => {
+  const insertAtEnd = (prompt: string) =>
+    insertCanvasReferenceMention({
+      prompt,
+      alias: '@Image2',
+      selectionStart: prompt.length,
+      selectionEnd: prompt.length,
+    });
+  assert.deepEqual(insertAtEnd('照片@'), { prompt: '照片 @Image2', caret: 10 });
+  assert.equal(insertAtEnd('@Image1圣诞老人').prompt, '@Image1圣诞老人 @Image2');
+  assert.equal(insertAtEnd('bob@').prompt, 'bob@ @Image2');
+});
+
 test('filters references by alias, type, and card name', () => {
   const mentions = buildCanvasReferenceMentions({
     referenceCardIds: ['person', 'motion'],

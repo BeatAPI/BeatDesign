@@ -6,6 +6,8 @@ All notable changes to BeatDesign are documented in this file.
 
 - MarTech MY fork: this distribution is modified from BeatDesign (Apache-2.0). It replaces the product name, logo, icons, and home copy, and removes the upstream GitHub link from the workspace header.
 
+- Keep Canvas composer reference chips, history and the character counter clear of the prompt text so references can be clicked and reordered again. Open the `@` menu directly after Chinese or Japanese text, let arrow keys, Enter and Escape work in it, keep every reference reachable, and save a tag picked while an input method is mid-word. Clicking a chip finishes a typed `@` and never replaces other text.
+
 - Close dedicated SQLite command connections explicitly after commit/rollback, keeping unrelated reads isolated. Startup and packaged migrations use owned connections, avoiding Windows file locks retained by detached driver transactions.
 
 - Remove the unused shadcn generator CLI and its obsolete dependency tree; full dependency audit reports zero advisories. CI now checks development dependencies as well as production dependencies. Existing UI components and their configuration are unchanged.
