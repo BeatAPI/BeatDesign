@@ -168,3 +168,5 @@ BeatDesign currently focuses on local, short-form creative workflows. Hosted col
 BeatDesign is licensed under [Apache License 2.0](./LICENSE). BeatAPI and BeatDesign trademarks, third-party model access, and bundled third-party components remain subject to their respective terms. See [third-party notices](./third_party/) and [trademark policy](./docs/TRADEMARKS.md).
 
 [MAGI-2.5 API preview](https://beatapi.io/magi-2-5-api) · [Creator examples and viewing notes](https://github.com/BeatAPI/awesome-magi-2-5-prompts)
+
+[Qwen-Image-3.5 prompt studies](https://github.com/BeatAPI/awesome-qwen-image-3-5-prompts) · [BeatAPI’s current Qwen-Image-2.1 comparison workflow](https://beatapi.io/qwen-image-2-1-api)
